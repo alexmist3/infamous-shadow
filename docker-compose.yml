@@ -1,0 +1,14 @@
+services:
+  juego:
+    build: .
+    container_name: mazmorra-monedas
+    environment:
+      DISPLAY: ${DISPLAY}
+      SDL_VIDEODRIVER: x11
+      SDL_AUDIODRIVER: pulse
+      PULSE_SERVER: unix:/tmp/PulseServer
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix
+      - /mnt/wslg/PulseServer:/tmp/PulseServer
+    stdin_open: true
+    tty: true
